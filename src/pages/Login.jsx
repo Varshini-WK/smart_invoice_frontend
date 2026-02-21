@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function Login({ onLoginSuccess }) {
     const navigate = useNavigate();
-  const [name, setName] = useState("");
+  const [newname, setName] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -13,7 +13,7 @@ const handleLogin = async (e) => {
   e.preventDefault();
   setError("");
 
-  if (!name || !password) {
+  if (!newname || !password) {
     setError("Both fields are required");
     return;
   }
@@ -22,7 +22,7 @@ const handleLogin = async (e) => {
     setLoading(true);
 
     const response = await API.post("/auth/login", {
-      name,
+      newname,
       password,
     });
 
@@ -52,7 +52,7 @@ const handleLogin = async (e) => {
           <input
             type="text"
             placeholder="Business Name"
-            value={name}
+            value={newname}
             onChange={(e) => setName(e.target.value)}
             style={styles.input}
           />
