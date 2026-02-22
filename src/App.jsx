@@ -4,7 +4,9 @@ import Customers from "./pages/Customers";
 import CustomerDetail from "./pages/CustomerDetail";
 import Layout from "./components/Layout";
 import { useState } from "react";
-
+import Invoices from "./pages/Invoices";
+import CreateInvoice from "./pages/CreateInvoice";
+import InvoiceDetail from "./pages/InvoiceDetail";
 function App() {
   const [businessId, setBusinessId] = useState(
     localStorage.getItem("businessId")
@@ -59,20 +61,6 @@ function App() {
           }
         />
 
-        {/* Placeholder Invoices */}
-        <Route
-          path="/invoices"
-          element={
-            businessId ? (
-              <Layout>
-                <h2>Invoices Page (Coming Next)</h2>
-              </Layout>
-            ) : (
-              <Navigate to="/" />
-            )
-          }
-        />
-
         {/* Placeholder Reports */}
         <Route
           path="/reports"
@@ -86,6 +74,44 @@ function App() {
             )
           }
         />
+        <Route
+  path="/invoices"
+  element={
+    businessId ? (
+      <Layout>
+        <Invoices />
+      </Layout>
+    ) : (
+      <Navigate to="/" />
+    )
+  }
+/>
+
+<Route
+  path="/invoices/new"
+  element={
+    businessId ? (
+      <Layout>
+        <CreateInvoice />
+      </Layout>
+    ) : (
+      <Navigate to="/" />
+    )
+  }
+/>
+
+<Route
+  path="/invoices/:id"
+  element={
+    businessId ? (
+      <Layout>
+        <InvoiceDetail />
+      </Layout>
+    ) : (
+      <Navigate to="/" />
+    )
+  }
+/>
 
       </Routes>
   
