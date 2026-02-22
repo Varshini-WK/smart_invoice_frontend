@@ -7,6 +7,7 @@ import { useState } from "react";
 import Invoices from "./pages/Invoices";
 import CreateInvoice from "./pages/CreateInvoice";
 import InvoiceDetail from "./pages/InvoiceDetail";
+import Reports from "./pages/Reports";
 function App() {
   const [businessId, setBusinessId] = useState(
     localStorage.getItem("businessId")
@@ -61,19 +62,18 @@ function App() {
           }
         />
 
-        {/* Placeholder Reports */}
-        <Route
-          path="/reports"
-          element={
-            businessId ? (
-              <Layout>
-                <h2>Reports Page (Coming Next)</h2>
-              </Layout>
-            ) : (
-              <Navigate to="/" />
-            )
-          }
-        />
+<Route
+  path="/reports"
+  element={
+    businessId ? (
+      <Layout>
+        <Reports />
+      </Layout>
+    ) : (
+      <Navigate to="/" />
+    )
+  }
+/>
         <Route
   path="/invoices"
   element={
