@@ -5,12 +5,12 @@ export default function Sidebar() {
 
   const handleLogout = () => {
     localStorage.removeItem("businessId");
-    window.location.reload(); // simple reset
+    window.location.reload();
   };
 
   return (
     <div style={styles.sidebar}>
-      <h2 style={styles.logo}>SmartInvoice</h2>
+      <h2 style={styles.logo}>Smart Invoice</h2>
 
       <button onClick={() => navigate("/customers")} style={styles.link}>
         Customers
@@ -34,7 +34,7 @@ export default function Sidebar() {
 const styles = {
   sidebar: {
     width: "230px",
-    background: "linear-gradient(180deg, #ffd600, #ffab00)",
+    background: "linear-gradient(180deg, #00ff77, #095725)",
     padding: "20px",
     display: "flex",
     flexDirection: "column",

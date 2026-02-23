@@ -22,7 +22,7 @@ function App() {
     
       <Routes>
 
-        {/* Login */}
+      
         <Route
           path="/"
           element={
@@ -34,7 +34,7 @@ function App() {
           }
         />
 
-        {/* Customers List */}
+      
         <Route
           path="/customers"
           element={
@@ -48,7 +48,7 @@ function App() {
           }
         />
 
-        {/* Customer Detail */}
+       
         <Route
           path="/customers/:id"
           element={

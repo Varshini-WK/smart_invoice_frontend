@@ -60,7 +60,6 @@ export default function Reports() {
     <div>
       <h2>Reports Dashboard</h2>
 
-      {/* Date Filters */}
       <div style={styles.filters}>
         <input
           type="date"
@@ -78,7 +77,6 @@ export default function Reports() {
       {loading && <p>Loading...</p>}
       {error && <p style={{ color: "red" }}>{error}</p>}
 
-      {/* KPI Cards */}
       <div style={styles.cards}>
         <div style={styles.card}>
           <h4>Total Revenue</h4>
@@ -94,7 +92,6 @@ export default function Reports() {
         </div>
       </div>
 
-      {/* Monthly Revenue */}
       <h3>Monthly Revenue</h3>
       <LineChart width={600} height={300} data={monthly}>
         <CartesianGrid strokeDasharray="3 3" />
@@ -104,7 +101,7 @@ export default function Reports() {
         <Line type="monotone" dataKey="revenue" stroke="#ffab00" />
       </LineChart>
 
-      {/* Revenue by Customer */}
+ 
       <h3>Revenue by Customer</h3>
       <BarChart width={600} height={300} data={byCustomer}>
         <CartesianGrid strokeDasharray="3 3" />
@@ -114,15 +111,13 @@ export default function Reports() {
         <Bar dataKey="totalRevenue" fill="#ffd600" />
       </BarChart>
 
-      {/* Overdue Table */}
+      
       <h3>Overdue Invoices</h3>
       <table style={styles.table}>
         <thead>
           <tr>
             <th>Invoice</th>
             <th>Customer</th>
-            <th>Due Date</th>
-            <th>Amount</th>
           </tr>
         </thead>
         <tbody>
@@ -130,8 +125,6 @@ export default function Reports() {
             <tr key={inv.id}>
               <td>{inv.invoiceNumber}</td>
               <td>{inv.customerName}</td>
-              <td>{inv.dueDate}</td>
-              <td>{inv.totalAmount}</td>
             </tr>
           ))}
         </tbody>
